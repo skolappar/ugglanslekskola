@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Game logic (questions, rewards, levels) lives as pure functions in `src/lib/game/` with tests in `game-rules.test.ts`; UI only calls them — keeps rules testable without rendering.
+- Child progress is stored only in the browser's localStorage via `src/lib/game/store.ts` (no accounts, no backend) — parents were promised no personal data leaves the device.
+- Speech uses the browser's Web Speech API with `sv-SE` and sound effects are synthesized with Web Audio; audio must start from a tap because iPad Safari blocks it otherwise.

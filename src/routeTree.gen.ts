@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SamlingRouteImport } from './routes/samling'
+import { Route as VuxnaRouteImport } from './routes/vuxna'
+import { Route as SpelSpelRouteImport } from './routes/spel.$spel'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SamlingRoute = SamlingRouteImport.update({
+  id: '/samling',
+  path: '/samling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VuxnaRoute = VuxnaRouteImport.update({
+  id: '/vuxna',
+  path: '/vuxna',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpelSpelRoute = SpelSpelRouteImport.update({
+  id: '/spel/$spel',
+  path: '/spel/$spel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/samling': typeof SamlingRoute
+  '/vuxna': typeof VuxnaRoute
+  '/spel/$spel': typeof SpelSpelRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/samling': typeof SamlingRoute
+  '/vuxna': typeof VuxnaRoute
+  '/spel/$spel': typeof SpelSpelRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/samling': typeof SamlingRoute
+  '/vuxna': typeof VuxnaRoute
+  '/spel/$spel': typeof SpelSpelRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/samling' | '/vuxna' | '/spel/$spel'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/samling' | '/vuxna' | '/spel/$spel'
+  id: '__root__' | '/' | '/samling' | '/vuxna' | '/spel/$spel'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SamlingRoute: typeof SamlingRoute
+  VuxnaRoute: typeof VuxnaRoute
+  SpelSpelRoute: typeof SpelSpelRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/samling': {
+      id: '/samling'
+      path: '/samling'
+      fullPath: '/samling'
+      preLoaderRoute: typeof SamlingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vuxna': {
+      id: '/vuxna'
+      path: '/vuxna'
+      fullPath: '/vuxna'
+      preLoaderRoute: typeof VuxnaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spel/$spel': {
+      id: '/spel/$spel'
+      path: '/spel/$spel'
+      fullPath: '/spel/$spel'
+      preLoaderRoute: typeof SpelSpelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SamlingRoute: SamlingRoute,
+  VuxnaRoute: VuxnaRoute,
+  SpelSpelRoute: SpelSpelRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

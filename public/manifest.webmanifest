@@ -1,0 +1,12 @@
+{
+  "name": "Ugglans Lekskola",
+  "short_name": "Lekskolan",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF1DD",
+  "theme_color": "#FBF1DD",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
